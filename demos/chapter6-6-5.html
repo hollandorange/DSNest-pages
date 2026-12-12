@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采用邻接矩阵表示图的深度优先搜索遍历 · 算法动画</title>
+<link rel="stylesheet" href="/DSNest-pages/shared/code-panel.css"><link rel="stylesheet" href="/DSNest-pages/shared/list-animation.css">
+<link rel="stylesheet" href="/DSNest-pages/shared/chapter2-header.css?v=bf-4-01-20261123">
+<link rel="stylesheet" href="/DSNest-pages/demos/bf.css?v=chapter5-stable-layout-20261124">
+<script src="/DSNest-pages/shared/parameter-result-header.js?v=bf-4-01-20261123"></script>
+<link rel="stylesheet" href="/DSNest-pages/demos/chapter5.css?v=chapter5-huffman-20261124b">
+<link rel="stylesheet" href="/DSNest-pages/shared/animation-copyright.css?v=20261129">
+</head>
+<body class="bf-demo chapter5-demo" data-algorithm="6.5">
+<main class="app" id="app">
+  <header class="top"><div class="brand"><div class="mark" aria-hidden="true">→</div><h1>采用邻接矩阵表示图的深度优先搜索遍历</h1></div><div class="practice-entry"><span id="practiceProgress" role="status">已完成 0/4</span><button type="button" class="primary" id="startPractice" disabled>开始练习 →</button></div></header>
+  <form class="settings" id="settings"><div class="field"><label for="verticesInput">顶点序列</label><input id="verticesInput" value="A,B,C,D,E,F" maxlength="40"></div><div class="field wide"><label for="edgesInput">无向边</label><input id="edgesInput" value="A-B;A-C;B-D;B-E;C-E;C-F;E-F" maxlength="250"></div><div class="field start-field"><label for="startInput">起始顶点</label><input id="startInput" value="A" maxlength="1"></div><button type="submit" class="primary">应用数据</button><div class="examples"><button type="button" data-example="0">示例</button><button type="button" data-example="1">含环</button><button type="button" data-example="2">非连通</button><button type="button" data-example="3">无边</button></div><div id="validation" class="validation" role="alert"></div></form><div class="workspace"><section class="left" aria-label="动画和讲解"><div class="panel">
+<div class="panelhead"><span class="paneltitle">输入顶点及无向边</span><span class="subtle">输出起点可达分量的访问序列</span></div><div class="graph-stage-scroll" id="stageScroll"><svg id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramTitle diagramDesc"></svg></div>  </div><div class="panel explain" id="explain" role="status" aria-live="polite" aria-atomic="true"><div class="explain-top"><span class="step-tag" id="stepTag">READY</span><h2 id="explainTitle"></h2></div><p id="explainText"></p><div class="condition" id="stateSummary"></div><div class="condition" id="condition"></div></div>
+  </section><aside class="code-panel" aria-label="C++ 代码逐行执行"><header class="code-panel-heading"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-window-name">DFS_AM <span>· C/C++</span></span><span class="code-window-label">代码</span></header><div class="code-panel-body"><div class="code" id="code"></div></div></aside></div>
+  <section class="panel controls" aria-label="播放控制"><div class="playback"><button type="button" id="reset" title="重新开始（R）" aria-label="重新开始">↺ 重置</button><button type="button" id="prev" title="上一步（左方向键）">上一步</button><button type="button" id="play" class="primary" title="播放 / 暂停（空格）">▶ 自动播放</button><button type="button" id="next" title="下一步（右方向键）">下一步</button></div><div class="progress"><label for="timeline" class="sr-only">执行进度</label><input type="range" id="timeline" min="0" max="1" value="0" step="1"><span id="stepCount"></span></div><label class="speed" for="speed">速度<select id="speed"><option value="2600">慢速</option><option value="1600" selected>标准</option><option value="900">快速</option></select></label></section>
+  <nav class="flow" aria-label="算法阶段"><span class="phase" data-phase="0">01 准备遍历</span><span class="phase" data-phase="1">02 访问与递归</span><span class="phase" data-phase="2">03 返回完成</span></nav>
+  <footer class="animation-copyright">© 2026 DSNest · All Rights Reserved</footer>
+</main>
+<link rel="stylesheet" href="/DSNest-pages/demos/chapter6.css?v=chapter6-20261126a"><script src="/DSNest-pages/shared/animation-code-scroll.js"></script><script src="/DSNest-pages/demos/chapter6-content.js?v=chapter6-20261126a"></script><script src="/DSNest-pages/demos/chapter6-models.js?v=chapter6-20261126a"></script><script src="/DSNest-pages/demos/chapter6-layout.js?v=chapter6-20261126a"></script><script src="/DSNest-pages/demos/chapter6-view.js?v=chapter6-20261126a"></script></body></html>

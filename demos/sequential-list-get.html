@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>顺序表取得一个元素 · 算法动画</title>
+<link rel="stylesheet" href="/DSNest-pages/shared/code-panel.css"><link rel="stylesheet" href="/DSNest-pages/shared/list-animation.css">
+<style>
+.array-cell rect { fill:#ffd04c; stroke:#263c4a; stroke-width:1.7; transition:fill var(--duration); }
+.array-cell.inactive rect { fill:#edf1f5; stroke:#a7b5c3; stroke-dasharray:4 3; }
+.array-cell.source rect { stroke:#2766cc; stroke-width:3; }
+.array-cell.destination rect { fill:#d9f3e9; stroke:#16856d; stroke-width:3; }
+.array-cell text { text-anchor:middle; fill:#162d41; font-size:22px; font-weight:700; }
+.array-cell .index { fill:#526675; font-size:16px; font-weight:500; }
+.array-cell .stale { fill:#8a9aa8; }
+.array-info { fill:#162d41; font-size:20px; font-weight:650; }
+.array-note { fill:#526675; font-size:16px; }
+.copy-arrow { fill:none; stroke:#16856d; stroke-width:3; }
+.copy-token text { fill:#087b60; font-size:20px; font-weight:750; text-anchor:middle; }
+.copy-token { animation:copy-value var(--duration) ease both; }
+.pointer text { font-size:18px; }
+@keyframes copy-value { from { transform:var(--copy-from); opacity:0; } to { transform:var(--copy-to); opacity:1; } }
+.stage { min-width:760px; }
+#element { width:90px; }
+.initialization-goal { font-size:16px; margin:0; color:#162d41; }
+.init-demo .settings { display:flex; justify-content:space-between; }
+</style>
+<link rel="stylesheet" href="/DSNest-pages/shared/chapter2-header.css?v=chapter2-parameters-results-20261122"><script src="/DSNest-pages/shared/chapter2-header.js?v=chapter2-parameters-results-20261122"></script>
+<link rel="stylesheet" href="/DSNest-pages/shared/animation-copyright.css?v=20261129">
+</head>
+<body class="get-demo" data-mode="get">
+<main class="app" id="app">
+  <header class="top"><div class="brand"><div class="mark" aria-hidden="true">→</div><h1>顺序表 · 取得一个元素</h1></div><div class="practice-entry"><span id="practiceProgress" role="status">已完成 0/4</span><button type="button" class="primary" id="startPractice" disabled>开始练习 →</button></div></header>
+  <form class="settings" id="settings"><div class="field wide"><label for="values">顺序表元素 <span class="input-hint" id="valuesHint">最多六个数字</span></label><input id="values" value="10, 20, 30, 40, 50" aria-describedby="valuesHint" autocomplete="off" spellcheck="false"></div><div class="field"><label for="position">取值位置 i</label><input type="number" id="position" value="3" step="1"></div><button type="submit" class="primary">应用数据</button><div class="examples" aria-label="快捷示例"><button type="button" data-example="first">首位</button><button type="button" data-example="last">末尾</button><button type="button" data-example="invalid">位置越界</button><button type="button" data-example="empty">空表</button></div><div class="validation" id="validation" role="alert"></div></form>
+  <div class="workspace"><section class="left" aria-label="动画和讲解"><div class="panel">
+    <div class="panelhead"><span class="paneltitle" id="diagramHeading"></span><span class="subtle"></span></div>
+    <div class="stage-scroll" id="stageScroll"><svg class="stage" id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramTitle diagramDesc"></svg></div>
+  </div><div class="panel explain" id="explain" role="status" aria-live="polite" aria-atomic="true"><div class="explain-top"><span class="step-tag" id="stepTag">READY</span><h2 id="explainTitle"></h2></div><p id="explainText"></p><div class="condition" id="stateSummary"></div><div class="condition" id="condition"></div></div>
+  </section><aside class="code-panel" aria-label="C++ 代码逐行执行"><header class="code-panel-heading"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-window-name">GetElem <span>· C/C++</span></span><span class="code-window-label">代码</span></header><div class="code-panel-body"><div class="code" id="code"></div></div></aside></div>
+  <section class="panel controls" aria-label="播放控制"><div class="playback"><button type="button" id="reset" title="重新开始（R）" aria-label="重新开始">↺ 重置</button><button type="button" id="prev" title="上一步（左方向键）">上一步</button><button type="button" id="play" class="primary" title="播放 / 暂停（空格）">▶ 自动播放</button><button type="button" id="next" title="下一步（右方向键）">下一步</button></div><div class="progress"><label for="timeline" class="sr-only">执行进度</label><input type="range" id="timeline" min="0" max="1" value="0" step="1"><span id="stepCount"></span></div><label class="speed" for="speed">速度<select id="speed"><option value="2600">慢速</option><option value="1600" selected>标准</option><option value="900">快速</option></select></label></section>
+  <nav class="flow" aria-label="算法阶段"><span class="phase" data-phase="0">01 检查位置</span><span class="phase" data-phase="1">02 后续元素前移</span><span class="phase" data-phase="2">03 表长减一</span><span class="phase" data-phase="3">04 返回成功</span></nav>
+  <footer class="animation-copyright">© 2026 DSNest · All Rights Reserved</footer>
+</main>
+<script src="/DSNest-pages/shared/animation-code-scroll.js"></script><script src="/DSNest-pages/demos/sequential-list-models.js"></script><script src="/DSNest-pages/demos/sequential-list-basic.js?v=chapter2-parameters-results-20261122"></script>
+</body></html>

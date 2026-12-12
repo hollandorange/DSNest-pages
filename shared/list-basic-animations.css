@@ -1,0 +1,17 @@
+.basic-demo .flow { flex-wrap:wrap; }
+.basic-demo .phase { flex:1 1 110px; }
+.basic-demo .playback button { white-space:nowrap; }
+.basic-demo .playback { flex-wrap:wrap; }
+.basic-demo .node.pending .node-body { fill:#ffdfba; stroke:#d97127; stroke-width:2.5; }
+.basic-demo .node.matched .node-body { fill:#e4f5d3; stroke:#16856d; stroke-width:2.5; }
+.basic-demo .stage .queue-text { font-size:16px; fill:#526675; font-weight:500; }
+.basic-demo #inputQueue .queue-text { font-size:24px; font-weight:600; }
+.basic-demo .stage .output-text { font-size:18px; fill:#162d41; font-weight:650; }
+.basic-demo .node .unknown { fill:#d97127; }
+.basic-demo #target { width:90px; }
+.basic-demo .legend .r-dot { background:#6f4fc6; }
+.basic-demo .node .index { font-size:16px; }
+@media(min-width:1001px) {
+  .basic-demo.creation-demo .settings { grid-template-columns:minmax(300px,1fr) auto auto; }
+  .basic-demo .settings #target { width:64px; }
+}

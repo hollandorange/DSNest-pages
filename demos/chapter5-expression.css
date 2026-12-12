@@ -1,0 +1,23 @@
+/* Match the established chapter 5 geometry and controls. */
+body[data-algorithm="5.16"] .stage-scroll {height:auto!important;max-height:none!important;overflow:visible;flex:none}
+body[data-algorithm="5.16"] .nonrecursive-diagram-scroll {overflow-x:auto;overflow-y:hidden}
+body[data-algorithm="5.16"] .recursive-diagram-top {display:block;min-width:max-content}
+body[data-algorithm="5.16"] .tree-stack-cells {display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.expression-stream {display:flex;gap:6px;padding:14px 20px;white-space:nowrap}
+.expression-stream span {border:1px solid #d6e1ec;border-radius:4px;padding:4px 7px;color:#193a54;background:#fff}
+.expression-stream .current {background:#ffe18a;border-color:#d7a631}
+.expression-stream .read {background:#def3e9}
+body[data-algorithm="5.17"] .stage-scroll {overflow:visible!important}
+body[data-algorithm="5.16"] .tree-stack-panel {height:auto;min-height:170px;padding-bottom:14px}
+body[data-algorithm="5.16"] .stage-scroll {margin-inline:auto}
+body[data-algorithm="5.16"] .tree-stack-scroll {overflow-y:hidden}
+
+body[data-algorithm="5.16"] .tree-stack-panel {display:block;min-height:280px;padding:0 0 12px}
+body[data-algorithm="5.16"] .tree-stack-panel>strong {display:none}
+body[data-algorithm="5.16"] .tree-stack-cells {display:block}
+body[data-algorithm="5.16"] .tree-stack-scroll {width:100%;overflow-x:auto;padding:0}
+
+/* Call navigation must never pan the expression tree above it. */
+body[data-algorithm="5.17"] .recursive-diagram-scroll {overflow:hidden}
+body[data-algorithm="5.17"] .recursive-diagram-top {min-width:0;overflow-x:auto;overflow-y:hidden}
+body[data-algorithm="5.17"] .call-tree-scroll {width:100%;overflow-x:auto;overflow-y:hidden}

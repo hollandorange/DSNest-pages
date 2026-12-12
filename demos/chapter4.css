@@ -1,0 +1,13 @@
+.chapter4-demo .c4-table rect{fill:#eef3f8;stroke:#b4c1d0;stroke-width:1.2}
+.chapter4-demo .c4-table text{font:600 18px Consolas,monospace;fill:#20384b;text-anchor:middle}
+.chapter4-demo .c4-table .index{font-size:15px;font-weight:400;fill:#6c7f8e}
+.chapter4-demo .c4-table.pending rect{fill:#f7f9fc;stroke-dasharray:3 3}
+.chapter4-demo .c4-table.current rect{fill:#e1ecff;stroke:#2766cc;stroke-width:2.4}
+.chapter4-demo .c4-doubled rect{fill:#f3f0ff;stroke:#a99acb;stroke-width:1.2}
+.chapter4-demo .c4-doubled text{font:600 17px Consolas,monospace;fill:#24384a;text-anchor:middle}
+.chapter4-demo .c4-doubled.window rect{fill:#e0f3eb;stroke:#16856d}
+.chapter4-demo .c4-doubled.current rect{stroke:#d97127;stroke-width:2.5}
+.chapter4-output{height:112px;display:flex;gap:12px;align-items:flex-start;margin:0 18px 16px;padding:12px;border:1px solid #dce5ed;border-radius:8px;background:#f8fafc;overflow:auto}
+.chapter4-output strong{flex:none;color:#2766cc;font-size:16px;line-height:28px}
+.chapter4-output pre{margin:0;font:700 22px/28px Consolas,"Microsoft YaHei",monospace;white-space:pre;color:#162d41;min-width:max-content}
+@media(min-width:1001px){.chapter4-demo.next-demo .settings,.chapter4-demo.nextval-demo .settings,.chapter4-demo.virus-demo .settings{grid-template-columns:minmax(260px,1fr) auto auto}}

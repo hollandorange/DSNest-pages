@@ -1,0 +1,32 @@
+.bf-demo .settings{display:flex;flex-wrap:wrap;gap:10px}.bf-demo .settings .field.wide{flex:1;min-width:200px}.bf-demo .examples{display:flex;flex-wrap:wrap;gap:7px}.sort-array-scroll{overflow-x:auto;overflow-y:hidden;background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}.sort-array-scroll svg{display:block;height:270px;min-width:100%}.sort-cell rect{fill:#ffd04c;stroke:#526675;stroke-width:1.4}.sort-cell.temp rect{fill:#ede9ff;stroke:#aca0d8}.sort-cell.sorted rect{fill:#d9f2e7;stroke:#16856d}.sort-cell.comparing rect{fill:#fff1d5;stroke:#c48b28;stroke-width:2.5}.sort-cell.changed rect{stroke:#2766cc;stroke-width:2.8}.sort-cell.hole rect{fill:#f3f6fa;stroke-dasharray:4 3}.sort-cell text{fill:#162d41;font:700 21px Consolas,"Microsoft YaHei",monospace;text-anchor:middle}.sort-cell .index,.sort-cell .identity{fill:#647b8c;font:13px Consolas,"Microsoft YaHei",monospace}.sort-cell .ghost{opacity:.45}.sort-pointer{fill:#2766cc;font:700 15px Consolas,monospace;text-anchor:middle}.sort-copy{fill:none;stroke:#2766cc;stroke-width:2}.sort-caption{fill:#647b8c;font:14px "Microsoft YaHei",sans-serif}.sort-range{fill:#f0f5ff;stroke:#b7cbe8;stroke-dasharray:4 3}.sort-call-panel{background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px;padding:0 12px 12px}.sort-call-panel>strong{display:block;height:38px;padding-left:8px;color:#61798b;font-size:15px;line-height:38px}#callScroll{overflow-x:auto;overflow-y:hidden;max-height:none;height:auto}#callScroll canvas{display:block}.sort-array-scroll:focus-visible{outline:2px solid #2766cc}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.chapter5-demo .explain .condition{margin-top:6px}.chapter5-demo .explain-top{margin-bottom:6px}@media(max-width:480px){.chapter5-demo .explain{padding:16px}.chapter5-demo .condition{font-size:13px}}
+.sort-bar-body{fill:#ffd04c;stroke:#b79a3b;stroke-width:1;stroke-linejoin:round}
+.sort-bar.sentinel .sort-bar-body{fill:#ffd04c;stroke:#b79a3b}
+.sort-bar.ordered .sort-bar-body{fill:#d9f2e7;stroke:#16856d;stroke-width:1}
+.sort-bar.vacancy .sort-bar-body{fill:#fafbf9;stroke:#b7c7bc;stroke-width:1.2;stroke-dasharray:4 4}
+.sort-bar.vacancy .sort-bar-value{fill:#8a91a5}
+.sort-sentinel-slot{fill:#fff8df;stroke:#efe0a5;stroke-width:1}
+.sort-bar-baseline,.sort-bar-divider{fill:none;stroke:#e4e6ef;stroke-width:1}
+.sort-bar-divider{stroke-dasharray:3 5}
+.sort-bar-label,.sort-bar-index,.sort-bar-caption{fill:#67758e;font:13px Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+.sort-bar-label,.sort-bar-index{text-anchor:middle}
+.sort-bar-index{fill:#8a91a5}
+.sort-bar-value{fill:#192238;font:600 15px Inter,"Segoe UI","Microsoft YaHei",sans-serif;text-anchor:middle}
+.sort-bar-pointer{fill:#192238;font:600 14px Inter,"Segoe UI","Microsoft YaHei",sans-serif;text-anchor:middle}
+.sort-bar-pointer-line{fill:none;stroke:#192238;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+.sort-bar.comparing .sort-bar-body{fill:#e8e1f8;stroke:#b9a9dc;stroke-width:1;stroke-dasharray:none}
+.sort-heap-panel{padding:18px 20px 24px;border-top:1px solid #e5ebf2}.sort-heap-panel>strong{font-size:14px}.sort-heap-scroll{overflow-x:auto;overflow-y:hidden;margin-top:16px}.sort-heap-scroll svg{display:block;max-width:none;margin:auto}.settings .field:not(.wide) input{width:100px}.sort-bar-visual{will-change:transform}
+
+.sort-heap-panel{background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}
+.sort-board-title{fill:#162d41;font:600 14px Inter,"Segoe UI","Microsoft YaHei",sans-serif}.sort-radix-links{padding:16px 20px;overflow-x:auto;background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}.sort-radix-links strong{font-size:13px}.sort-radix-links table{border-collapse:collapse;margin-top:12px;font-size:12px;white-space:nowrap}.sort-radix-links th,.sort-radix-links td{border:1px solid #dce5ec;padding:8px 12px;text-align:center;background:#ffffffb3}.sort-radix-links th{font-weight:500}
+
+.sort-range-bracket{fill:none;stroke:#8298ab;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+
+.sort-radix-cell.empty .sort-bar-body{fill:#ffffff80;stroke:#dce5ec}
+
+.sort-radix-digit{fill:#16856d}
+
+.sort-radix-link{fill:none;stroke:#647b8c;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+
+.external-playback .controls{display:none}

@@ -1,0 +1,18 @@
+.bf-demo .settings{gap:10px}
+.bf-demo .settings .field.wide{min-width:0}
+.bf-demo #position{width:68px;flex-shrink:0}
+.bf-demo .settings>.field:not(.wide){min-width:132px}
+.bf-cell rect{fill:#ffd04c;stroke:#526675;stroke-width:1.4}
+.bf-cell.pattern rect{fill:#ede9ff;stroke:#aca0d8}
+.bf-cell text{fill:#162d41;font:600 21px Consolas,"Microsoft YaHei",monospace;text-anchor:middle}
+.bf-cell .index{font-size:15px;font-weight:400;fill:#6c7f8e}
+.bf-cell.matched rect{fill:#d9f2e7;stroke:#16856d}
+.bf-cell.current rect{stroke:#2766cc;stroke-width:2.6}
+.bf-cell.mismatch rect{fill:#fff0e9;stroke:#c4583e;stroke-width:2.6}
+.bf-cursor,.bf-pattern-row{transition:transform var(--duration) ease}
+.bf-cursor text{font:650 16px Consolas,monospace;fill:#2766cc;text-anchor:middle}
+.bf-cursor path{stroke:#2766cc;stroke-width:1.7;fill:none}
+.bf-cursor .tip{stroke:none;fill:#2766cc}
+@media(min-width:1001px){.bf-demo .settings{grid-template-columns:minmax(210px,1fr) minmax(180px,1fr) auto auto auto}.bf-demo .settings .field.wide input{min-width:95px}}
+@media(max-width:1000px){.bf-demo .settings .field.wide{flex:1 1 260px}.bf-demo .examples{width:100%;flex-wrap:wrap}}
+@media(max-width:480px){.bf-demo .settings .field.wide{flex-basis:100%}.bf-demo .settings .field.wide label{min-width:58px}.bf-demo .settings input{font-size:16px}.bf-demo .settings .examples{gap:6px}.bf-demo .examples button{font-size:14px}.bf-demo .playback{flex-wrap:wrap}.bf-demo .playback button{white-space:nowrap}}

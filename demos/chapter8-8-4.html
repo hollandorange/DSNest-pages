@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冒泡排序 · 算法动画</title>
+<link rel="stylesheet" href="/DSNest-pages/shared/code-panel.css"><link rel="stylesheet" href="/DSNest-pages/shared/list-animation.css">
+<link rel="stylesheet" href="/DSNest-pages/shared/chapter2-header.css?v=bf-4-01-20261123">
+<link rel="stylesheet" href="/DSNest-pages/demos/bf.css?v=chapter5-stable-layout-20261124">
+<script src="/DSNest-pages/shared/parameter-result-header.js?v=bf-4-01-20261123"></script>
+<link rel="stylesheet" href="/DSNest-pages/demos/chapter5.css?v=chapter5-huffman-20261124b">
+<link rel="stylesheet" href="/DSNest-pages/shared/animation-copyright.css?v=20261129">
+</head>
+<body class="bf-demo chapter5-demo" data-algorithm="8.4">
+<main class="app" id="app">
+  <header class="top"><div class="brand"><div class="mark" aria-hidden="true">→</div><h1>冒泡排序</h1></div><div class="practice-entry"><span id="practiceProgress" role="status">已完成 0/4</span><button type="button" class="primary" id="startPractice" disabled>开始练习 →</button></div></header>
+  <form class="settings" id="settings"><div class="field wide"><label for="valuesInput">记录关键字</label><input id="valuesInput" value="49,38,65,97,76,13,27,49" maxlength="128" spellcheck="false"></div><button type="submit" class="primary">应用数据</button><div class="examples" aria-label="快捷示例"><button type="button" data-example="0">教材示例</button><button type="button" data-example="1">升序</button><button type="button" data-example="2">降序</button><button type="button" data-example="3">重复值</button></div><div class="validation" id="validation" role="alert"></div></form><div class="workspace"><section class="left" aria-label="动画和讲解"><div class="panel">
+<div class="panelhead"><span class="paneltitle">输入顺序表L</span><span class="subtle">输出为有序表</span></div><div class="sort-array-scroll" id="stageScroll"><svg id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramTitle diagramDesc"></svg></div>  </div><div class="panel explain" id="explain" role="status" aria-live="polite" aria-atomic="true"><div class="explain-top"><span class="step-tag" id="stepTag">READY</span><h2 id="explainTitle"></h2></div><p id="explainText"></p><div class="condition" id="stateSummary"></div><div class="condition" id="condition"></div></div>
+  </section><aside class="code-panel" aria-label="C++ 代码逐行执行"><header class="code-panel-heading"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-window-name">BubbleSort <span>· C/C++</span></span><span class="code-window-label">代码</span></header><div class="code-panel-body"><div class="code" id="code"></div></div></aside></div>
+  <section class="panel controls" aria-label="播放控制"><div class="playback"><button type="button" id="reset" title="重新开始（R）" aria-label="重新开始">↺ 重置</button><button type="button" id="prev" title="上一步（左方向键）">上一步</button><button type="button" id="play" class="primary" title="播放 / 暂停（空格）">▶ 自动播放</button><button type="button" id="next" title="下一步（右方向键）">下一步</button></div><div class="progress"><label for="timeline" class="sr-only">执行进度</label><input type="range" id="timeline" min="0" max="1" value="0" step="1"><span id="stepCount"></span></div><label class="speed" for="speed">速度<select id="speed"><option value="2600">慢速</option><option value="1600" selected>标准</option><option value="900">快速</option></select></label></section>
+  <nav class="flow" aria-label="算法阶段"><span class="phase" data-phase="0">01 相邻比较</span><span class="phase" data-phase="1">02 交换记录</span><span class="phase" data-phase="2">03 结束一趟</span></nav>
+  <footer class="animation-copyright">© 2026 DSNest · All Rights Reserved</footer>
+</main>
+<link rel="stylesheet" href="/DSNest-pages/demos/chapter8.css?v=chapter8-final-20261124b"><script src="/DSNest-pages/shared/animation-code-scroll.js"></script><script src="/DSNest-pages/demos/chapter8-content.js?v=chapter8-final-20261124b"></script><script src="/DSNest-pages/demos/inorder-call-tree.js?v=chapter8-final-20261124b"></script><script src="/DSNest-pages/demos/chapter8-models.js?v=chapter8-final-20261124b"></script><script src="/DSNest-pages/demos/chapter8-remaining-models.js?v=chapter8-final-20261124b"></script><script src="/DSNest-pages/demos/chapter8-final-models.js?v=chapter8-final-20261124b"></script><script src="/DSNest-pages/demos/chapter8-final-view.js?v=chapter8-final-20261124b"></script><script src="/DSNest-pages/demos/chapter8-view.js?v=chapter8-final-20261124b"></script></body></html>

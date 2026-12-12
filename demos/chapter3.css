@@ -1,0 +1,41 @@
+.chapter3-demo .settings{display:flex;gap:10px;flex-wrap:nowrap;overflow-x:auto;max-width:100%}
+.chapter3-demo .field{flex:none}.chapter3-demo .field.wide{min-width:0;flex:1}
+.chapter3-demo .field.wide input{width:220px;min-width:140px;flex:1}
+.chapter3-demo .field input[type=number]{width:80px}
+.chapter3-demo .examples{width:auto;flex:none;padding:0;flex-wrap:nowrap}
+.chapter3-demo .settings button,.chapter3-demo .init-goal{white-space:nowrap;flex:none}
+.chapter3-demo .validation.visible{padding:0 12px 18px;font-size:15px}
+.chapter3-demo .stage{min-width:760px;width:760px;height:400px}
+.chapter3-demo .flow{flex-wrap:wrap}
+.chapter3-demo .graph-node{transition:transform var(--duration) ease,opacity var(--duration) ease}
+.chapter3-demo .graph-node rect{fill:#ffd04c;stroke:#263c4a;stroke-width:1.6;transition:fill var(--duration)}
+.chapter3-demo .graph-node.head rect{fill:#fff6d6}
+.chapter3-demo .graph-node.inactive rect{fill:#edf1f5;stroke:#a6b5c2;stroke-dasharray:4 3}
+.chapter3-demo .graph-node.freed rect{fill:#f5edf0;stroke:#b96975;stroke-dasharray:5 3}
+.chapter3-demo .graph-node.reading rect{fill:#fff0d3;stroke:#d97127;stroke-width:2.6}
+.chapter3-demo .graph-node text{fill:#162d41;text-anchor:middle;font-size:20px;font-weight:650}
+.chapter3-demo .graph-node .cell-label{font-size:10px;font-weight:500;fill:#526675}
+.chapter3-demo .graph-node .caption{font-size:15px;font-weight:400;fill:#526675}
+.chapter3-demo .graph-node.head .value{font-size:16px}
+.chapter3-demo .graph-edge{fill:none;stroke:#627888;stroke-width:2;transition:d var(--duration) ease}
+.chapter3-demo .graph-edge.rewired{stroke:#16856d;stroke-width:2.8}
+.chapter3-demo .graph-edge.freed{stroke:#b96975;stroke-dasharray:4 4}
+.chapter3-demo .graph-marker{transition:transform var(--duration) ease,opacity var(--duration) ease}
+.chapter3-demo .graph-marker text{font-size:16px;font-weight:650;fill:#2766cc;text-anchor:middle}
+.chapter3-demo .cout-output{height:64px;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid #dce5ee;border-radius:8px;background:#f8fafc;color:#162d41;box-sizing:border-box}
+.chapter3-demo .cout-label{flex:none;font-size:16px;line-height:22px;font-weight:700;color:#2766cc}
+.chapter3-demo .cout-output pre{flex:1;min-width:0;margin:0;max-height:46px;overflow:auto;font:750 22px/28px Consolas,monospace;white-space:pre;tab-size:2}
+.chapter3-demo .cout-token{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;margin-right:12px}
+.chapter3-demo .cout-token:last-child{margin-right:0}
+.chapter3-demo .newline-icon{flex:none;display:block;color:#6483a2}
+.chapter3-demo .dance-output{height:128px}
+.chapter3-demo .dance-output pre{max-height:108px}
+.chapter3-demo .diagram-label{font-size:17px;fill:#526675;font-weight:600}
+.chapter3-demo .stream text,.chapter3-demo .call-stack text{font-size:16px;fill:#162d41}
+.chapter3-demo .stream rect{fill:#f3f6f9;stroke:#dce5ee}
+.chapter3-demo .stream .current rect{fill:#fff0c2;stroke:#ce9825;stroke-width:2}
+.chapter3-demo .call-stack rect{fill:#eeebff;stroke:#cfc6ff}
+.chapter3-demo .disk{transform-box:view-box;transform-origin:0 0}
+.chapter3-demo .disk rect{fill:#ffd04c;stroke:#263c4a;stroke-width:1.5}
+.chapter3-demo .disk text{font-size:17px;font-weight:650;fill:#162d41;text-anchor:middle}
+@media(max-width:1000px){.chapter3-demo .settings{flex-wrap:wrap}.chapter3-demo .field.wide{flex-basis:100%;flex-direction:column;align-items:stretch;gap:6px}.chapter3-demo .field.wide input{width:100%}.chapter3-demo .examples{flex-wrap:wrap}.chapter3-demo .input-hint{white-space:normal}.chapter3-demo .field label{white-space:normal}}

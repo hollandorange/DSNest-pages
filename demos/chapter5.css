@@ -1,0 +1,75 @@
+.chapter5-demo .tree-hint{margin:12px 2px 0;color:#647b8c;font-size:13px;line-height:1.6}
+.chapter5-demo .stage-scroll{height:320px;overflow:auto}
+.tree-edge{fill:none;stroke:#92a3af;stroke-width:1.7}
+.tree-node circle{fill:#ffd04c;stroke:#526675;stroke-width:1.5;transition:fill .2s,stroke .2s}
+.tree-node text{fill:#162d41;font:700 20px Consolas,"Microsoft YaHei",monospace;text-anchor:middle;dominant-baseline:central}
+.tree-node .tree-node-name{fill:#6c7f8e;font:400 13px Consolas,monospace}
+.tree-node.visited circle{fill:#d9f2e7;stroke:#16856d}
+.tree-node.current circle{stroke:#2766cc;stroke-width:3}
+.tree-pointer text{fill:#2766cc;font:700 15px Consolas,monospace;text-anchor:middle}
+.tree-pointer path{stroke:#2766cc;stroke-width:1.6;fill:none}
+.tree-pointer .tip{fill:#2766cc;stroke:none}
+.tree-stack-panel{height:80px;display:flex;align-items:flex-start;gap:14px;padding:4px 20px 0;background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}
+.tree-stack-panel>strong{flex:none;width:76px;color:#61798b;font-size:15px;line-height:36px}
+.tree-stack-scroll{min-width:0;overflow-x:auto;padding-bottom:4px}
+.tree-stack-cells{display:flex;gap:10px;width:max-content;min-height:58px}
+.tree-stack-item{flex:none;width:80px;text-align:center}
+.tree-stack-item>span{display:block;height:36px;border:1px solid #b4a7e4;border-radius:6px;background:#eeebff;color:#263b51;font:600 18px/34px Consolas,"Microsoft YaHei",monospace}
+.tree-stack-item.is-top>span{border:2px solid #2766cc;background:#e0ebfd;line-height:32px}
+.tree-stack-item.recursive-call{width:210px}
+.tree-stack-item.recursive-call>span{font-size:14px;font-weight:500;white-space:nowrap}
+.tree-stack-item small{font-size:13px;color:#61798b;line-height:20px}
+.tree-stack-empty{color:#647b8c;font-size:15px;line-height:36px}
+.tree-null{fill:#647b8c;font:16px Consolas,"Microsoft YaHei",monospace}
+.tree-stack-panel.recursive-tree-panel{height:350px;display:block;padding:0 12px 12px}
+.recursive-tree-panel>strong{display:block;width:auto;height:38px;line-height:38px;padding-left:8px}
+.recursive-tree-panel .call-tree-scroll{height:300px;overflow:auto;padding:0;overscroll-behavior:contain}
+.call-tree-scroll canvas{display:block}
+.recursive-diagram-scroll{overflow-x:auto;position:relative;background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}
+.recursive-diagram-top{display:flex;align-items:flex-start;justify-content:safe center;min-width:580px;padding-top:14px}
+.recursive-expanded .stage{overflow:visible;transform:translateX(8px)}
+.recursive-expanded.balanced-tree .stage{transform:translateX(28px)}
+.recursive-expanded .recursive-tree-panel>strong{padding-left:20px}
+.recursive-expanded .stage-scroll{flex:none;overflow:visible;background:none}
+.recursive-expanded .stage{min-width:0}
+.recursive-expanded .recursive-tree-panel{flex:none;height:auto;padding:0 12px 12px;background:none}
+.recursive-expanded .call-tree-scroll{height:auto;overflow:visible;overscroll-behavior:auto}
+.chapter5-demo .tree-output-diagram{flex:0 0 260px;min-width:200px;max-width:260px;height:70px;min-height:70px;margin:32px 20px 0 12px;padding:10px 12px;gap:8px}
+.chapter5-demo .tree-output-diagram pre{min-width:0;max-width:100%;overflow-x:auto}
+.nonrecursive-diagram-scroll{overflow-x:auto;background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}
+.nonrecursive-diagram-scroll .stage-scroll{flex:none;background:none}
+.nonrecursive-diagram-scroll .stage{min-width:0}
+.tree-output{min-height:76px;height:76px;display:flex;gap:12px;align-items:center;margin:0 18px 16px;padding:12px;border:1px solid #dce5ed;border-radius:8px;background:#f8fafc;overflow:auto}
+.tree-output strong{flex:none;color:#2766cc;font-size:16px;line-height:28px}
+.tree-output pre{margin:0;font:700 22px/28px Consolas,"Microsoft YaHei",monospace;white-space:pre;color:#162d41;min-width:max-content}
+.tree-node .tree-flags{fill:#647b8c;font:400 11px Consolas,"Microsoft YaHei",monospace}
+.head-node circle{fill:#e9e2ff;stroke:#8967c2}
+.copy-node circle{fill:#e4f1ff}
+.thread-edge{fill:none;stroke:#8967c2;stroke-width:1.5;stroke-dasharray:5 4}
+.head-root-edge{fill:none;stroke:#92a3af;stroke-width:1.5}
+.tree-input-stream{display:flex;gap:5px;align-items:center;padding:10px 16px;overflow-x:auto;white-space:nowrap;font:14px Consolas,monospace}
+.tree-input-stream strong{position:sticky;left:0;background:#fff;padding-right:8px;color:#61798b;font:13px "Microsoft YaHei",sans-serif}
+.tree-input-stream span{flex:none;display:inline-grid;place-items:center;width:25px;height:30px;border:1px solid #dce5ed;border-radius:4px;background:#fff}
+.tree-input-stream .read{background:#d9f2e7}
+.tree-input-stream .current{background:#ffe49a;border-color:#d7b54e}
+@media(min-width:1001px){.chapter5-demo .settings{grid-template-columns:minmax(220px,1fr) auto auto}.chapter5-demo .settings .field input{min-width:130px}}
+
+.chapter5-demo[data-algorithm="5.3"] .recursive-diagram-top,
+.chapter5-demo[data-algorithm="5.3"] .tree-input-stream{transform:translateX(50px)}
+
+.chapter5-demo[data-algorithm="5.3"] .recursive-tree-panel{margin-top:-24px}
+.chapter5-demo[data-algorithm="5.3"] .recursive-tree-panel>strong{height:30px;line-height:30px}
+
+.chapter5-demo[data-algorithm="5.5"] .tree-output pre,
+.chapter5-demo[data-algorithm="5.6"] .tree-output pre{color:#000}
+
+.chapter5-demo[data-algorithm="5.9"] .stage-scroll{overflow:visible}
+
+.chapter5-demo .tree-traversal-output{height:auto;min-height:60px;margin:0;padding:8px 20px;border:0;border-radius:0;background:radial-gradient(#dce5ec .7px,transparent .8px);background-size:16px 16px}
+
+/* Keep the tree stationary while the lower call viewport follows recursion. */
+.stable-recursion-layout .recursive-diagram-scroll{overflow:hidden}
+.stable-recursion-layout .recursive-diagram-top{min-width:0;overflow-x:auto;overflow-y:hidden}
+.stable-recursion-layout .call-tree-scroll{width:100%;overflow-x:auto;overflow-y:hidden}
+
+.chapter5-demo.external-playback .controls{display:none}

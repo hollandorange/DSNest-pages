@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单链表插入 · 算法动画</title>
+<link rel="stylesheet" href="/DSNest-pages/shared/code-panel.css">
+<link rel="stylesheet" href="/DSNest-pages/shared/list-animation.css">
+<style>
+#element { width:90px; }
+.insertion-demo .flow { flex-wrap:wrap; }
+.insertion-demo .phase { flex:1 1 96px; }
+.insertion-demo .new-node .node-body { fill:#ffdfba; stroke:#d97127; stroke-width:2.5; }
+.insertion-demo .new-node.inserted .node-body { fill:#e4f5d3; stroke:#16856d; }
+.insertion-demo .new-node .next-value { font-size:12px; }
+.insertion-demo .playback { flex-wrap:wrap; }
+.insertion-demo .playback button { white-space:nowrap; }
+</style>
+<link rel="stylesheet" href="/DSNest-pages/shared/chapter2-header.css?v=chapter2-parameters-results-20261122"><script src="/DSNest-pages/shared/chapter2-header.js?v=chapter2-parameters-results-20261122"></script>
+<link rel="stylesheet" href="/DSNest-pages/shared/animation-copyright.css?v=20261129">
+</head>
+<body class="insertion-demo" style="--exercise-code-lines:13">
+<main class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true">→</div><div><h1>单链表 · 插入一个节点</h1></div></div>
+    <div class="practice-entry"><span id="practiceProgress" role="status">已完成 0/4</span><button type="button" class="primary" id="startPractice" disabled>开始练习 →</button></div>
+  </header>
+  <form class="settings" id="settings">
+    <div class="field wide"><label for="values">链表数据 <span class="input-hint" id="valuesHint">最多输入六个数字</span></label><input id="values" value="10, 20, 30, 40, 50" autocomplete="off" aria-describedby="valuesHint" placeholder="最多输入六个数字" spellcheck="false"></div>
+    <div class="field"><label for="position">插入位置 i</label><input type="number" id="position" value="3" step="1" aria-describedby="positionRule"></div>
+    <div class="field"><label for="element">插入值 e</label><input type="number" id="element" value="25" step="1" aria-label="插入值 e"></div>
+    <button type="submit" class="primary">应用数据</button>
+    <div class="divider"></div>
+    <div class="examples" aria-label="快捷示例"><button type="button" data-example="first">插入首位</button><button type="button" data-example="last">插入末尾</button><button type="button" data-example="invalid">位置越界</button><button type="button" data-example="empty">空链表</button></div>
+    <div class="validation" id="validation" role="alert"></div>
+  </form>
+  <span class="sr-only" id="positionRule">带头结点；插入位置为1至n+1，n为数据结点数。</span>
+<div class="workspace">
+    <section class="left" aria-label="动画和讲解">
+      <div class="panel">
+        <div class="panelhead"><span class="paneltitle" id="diagramHeading"></span><span class="subtle" id="indexNote"></span></div>
+        <div class="stage-scroll" id="stageScroll"><svg class="stage" id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramTitle diagramDesc"><title id="diagramTitle">单链表插入动画</title><desc id="diagramDesc"></desc></svg></div>
+        <div class="legend"><span><i class="dot"></i>p：寻找前驱</span><span><i class="dot q"></i>s：新节点</span><span><i class="dot link"></i>修改后的连接</span><span>左格 data · 右格 next</span></div>
+      </div>
+      <div class="panel explain" id="explain" role="status" aria-live="polite" aria-atomic="true"><div class="explain-top"><span class="step-tag" id="stepTag">READY</span><h2 id="explainTitle">准备在第 3 个位置插入 25</h2></div><p id="explainText"></p><div class="condition" id="condition"></div></div>
+    </section>
+    <aside class="code-panel" aria-label="C++ 代码逐行执行">
+      <header class="code-panel-heading"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-window-name">ListInsert <span>· C/C++</span></span><span class="code-window-label">代码</span></header>
+      <div class="code-panel-body"><div class="code" id="code"></div></div>
+    </aside>
+  </div>
+  <section class="panel controls" aria-label="播放控制">
+    <div class="playback"><button type="button" id="reset" title="重新开始（R）" aria-label="重新开始">↺ 重置</button><button type="button" id="prev" title="上一步（左方向键）">上一步</button><button type="button" id="play" class="primary" title="播放 / 暂停（空格）">▶ 自动播放</button><button type="button" id="next" title="下一步（右方向键）">下一步</button></div>
+    <div class="progress"><label for="timeline" class="sr-only">执行进度</label><input type="range" id="timeline" min="0" max="1" value="0" step="1"><span id="stepCount">0 / 0</span></div>
+    <label class="speed" for="speed">速度<select id="speed"><option value="2600">慢速</option><option value="1600" selected>标准</option><option value="900">快速</option></select></label>
+  </section>
+  <nav class="flow" aria-label="算法阶段"><span class="phase" data-phase="0">01 初始化</span><span class="phase" data-phase="1">02 寻找前驱</span><span class="phase" data-phase="2">03 检查位置</span><span class="phase" data-phase="3">04 申请节点</span><span class="phase" data-phase="4">05 赋值数据</span><span class="phase" data-phase="5">06 连接后继</span><span class="phase" data-phase="6">07 连接前驱</span><span class="phase" data-phase="7">08 返回成功</span></nav>
+  <footer class="animation-copyright">© 2026 DSNest · All Rights Reserved</footer>
+</main>
+<script src="/DSNest-pages/shared/animation-code-scroll.js"></script>
+<script src="/DSNest-pages/demos/linked-list-insert.js?v=chapter2-parameters-results-20261122"></script>
+</body>
+</html>

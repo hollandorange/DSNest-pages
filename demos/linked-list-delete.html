@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单链表删除 · 算法动画</title>
+<link rel="stylesheet" href="/DSNest-pages/shared/code-panel.css">
+<link rel="stylesheet" href="/DSNest-pages/shared/list-animation.css">
+<link rel="stylesheet" href="/DSNest-pages/shared/chapter2-header.css?v=chapter2-parameters-results-20261122"><script src="/DSNest-pages/shared/chapter2-header.js?v=chapter2-parameters-results-20261122"></script>
+<link rel="stylesheet" href="/DSNest-pages/shared/animation-copyright.css?v=20261129">
+</head>
+<body>
+<main class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="mark" aria-hidden="true">→</div><div><h1>单链表 · 删除一个节点</h1></div></div>
+    <div class="practice-entry"><span id="practiceProgress" role="status">已完成 0/4</span><button type="button" class="primary" id="startPractice" disabled>开始练习 →</button></div>
+  </header>
+  <form class="settings" id="settings">
+    <div class="field wide"><label for="values">链表数据 <span class="input-hint" id="valuesHint">最多输入六个数字</span></label><input id="values" value="10, 20, 30, 40, 50" autocomplete="off" aria-describedby="valuesHint" placeholder="最多输入六个数字" spellcheck="false"></div>
+    <div class="field"><label for="position">删除位置 i</label><input type="number" id="position" value="3" step="1" aria-describedby="positionRule"></div>
+    <button type="submit" class="primary">应用数据</button>
+    <div class="divider"></div>
+    <div class="examples" aria-label="快捷示例"><button type="button" data-example="first">删除首元</button><button type="button" data-example="last">删除末尾</button><button type="button" data-example="invalid">位置越界</button><button type="button" data-example="empty">空链表</button></div>
+    <div class="validation" id="validation" role="alert"></div>
+  </form>
+  <span class="sr-only" id="positionRule">带头结点；数据位置从1开始，头结点不计入位置。</span>
+<div class="workspace">
+    <section class="left" aria-label="动画和讲解">
+      <div class="panel">
+        <div class="panelhead"><span class="paneltitle" id="diagramHeading"></span><span class="subtle" id="indexNote"></span></div>
+        <div class="stage-scroll" id="stageScroll"><svg class="stage" id="stage" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagramTitle diagramDesc"><title id="diagramTitle">单链表删除动画</title><desc id="diagramDesc"></desc></svg></div>
+        <div class="legend"><span><i class="dot"></i>p：寻找前驱</span><span><i class="dot q"></i>q：待删节点</span><span><i class="dot link"></i>修改后的连接</span><span>左格 data · 右格 next</span></div>
+      </div>
+      <div class="panel explain" id="explain" role="status" aria-live="polite" aria-atomic="true"><div class="explain-top"><span class="step-tag" id="stepTag">READY</span><h2 id="explainTitle">准备删除第 3 个数据节点</h2></div><p id="explainText"></p><div class="condition" id="condition"></div></div>
+    </section>
+    <aside class="code-panel" aria-label="C++ 代码逐行执行">
+      <header class="code-panel-heading"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-window-name">ListDelete <span>· C/C++</span></span><span class="code-window-label">代码</span></header>
+      <div class="code-panel-body"><div class="code" id="code"></div></div>
+    </aside>
+  </div>
+  <section class="panel controls" aria-label="播放控制">
+    <div class="playback"><button type="button" id="reset" title="重新开始（R）" aria-label="重新开始">↺ 重置</button><button type="button" id="prev" title="上一步（左方向键）">上一步</button><button type="button" id="play" class="primary" title="播放 / 暂停（空格）">▶ 自动播放</button><button type="button" id="next" title="下一步（右方向键）">下一步</button></div>
+    <div class="progress"><label for="timeline" class="sr-only">执行进度</label><input type="range" id="timeline" min="0" max="1" value="0" step="1"><span id="stepCount">0 / 0</span></div>
+    <label class="speed" for="speed">速度<select id="speed"><option value="2600">慢速</option><option value="1600" selected>标准</option><option value="900">快速</option></select></label>
+  </section>
+  <nav class="flow" aria-label="算法阶段"><span class="phase" data-phase="0">01 初始化</span><span class="phase" data-phase="1">02 寻找前驱</span><span class="phase" data-phase="2">03 检查位置</span><span class="phase" data-phase="3">04 保存 q</span><span class="phase" data-phase="4">05 修改连接</span><span class="phase" data-phase="5">06 释放节点</span></nav>
+  <footer class="animation-copyright">© 2026 DSNest · All Rights Reserved</footer>
+</main>
+<script src="/DSNest-pages/shared/animation-code-scroll.js"></script>
+<script>
+'use strict';
+// Standalone, offline and iframe-friendly. No libraries or network requests.
+const $ = id => document.getElementById(id);
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const source = [
+ 'Status ListDelete(LinkList &L,int i)',
+ '{',
+ '   p=L;j=0;',
+ '',
+ '   while((p->next) && (j<i-1))',
+ '      {p=p->next; ++j;}',
+ '',
+ '   if(!(p->next)||(j>i-1))',
+ '      return ERROR;',
+ '   q=p->next;',
+ '   p->next=q->next;',
+ '   delete q;',
+ '   return OK;',
+ '}'
+];
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+source.forEach((line,index)=>{
+ if(!line.trim())return;
+ const row=document.createElement('div');row.className='code-row';row.dataset.line=index+1;
+ const colored=escapeHTML(line).replace(/\b(Status|LinkList|int|while|if|return|delete|ListDelete|ERROR|OK|\d+)\b/g,token=>{
+   const kind=/^(Status|LinkList|int)$/.test(token)?'type':/^(while|if|return|delete)$/.test(token)?'keyword':/^(ERROR|OK)$/.test(token)?'constant':/^\d+$/.test(token)?'number':'function';
+   return '<span class="syntax-'+kind+'">'+token+'</span>';
+ });
+ row.innerHTML='<code class="syntax-code">'+colored+'</code>';$('code').appendChild(row);
+});
+
+// A frame is the state AFTER the highlighted statement or condition executes.
+// Node identity is its original ordinal, so relinking never changes identity.
+function buildFrames(data,i){
+ const frames=[];let state={p:null,q:null,j:null,rewired:false,freed:false,status:'待执行',phase:-1,line:0};
+ const ref=k=>k===0?'头结点':('节点 '+data[k-1]);
+ const add=(changes,title,text,condition='')=>{state={...state,...changes};frames.push({...state,title,text,condition});};
+ add({},'准备删除第 '+i+' 个数据节点',data.length?'点击“下一步”或“自动播放”，观察代码与指针同步变化。L 始终指向头结点。':'当前只有头结点，L->next 为 NULL。执行后将检查出没有可删除的数据节点。');
+ add({p:0,j:0,line:3,phase:0,status:'执行中'},'初始化：p 指向头结点','执行 p=L、j=0。p 从头结点出发，目标是找到第 i−1 个节点。','j = 0；i − 1 = '+(i-1));
+ while(true){
+   const hasNext=state.p<data.length, canMove=state.j<i-1;
+   const condition='p->next '+(hasNext?'非空':'为 NULL')+'；'+(hasNext?('j < i−1：'+state.j+' < '+(i-1)+' 为 '+(canMove?'true':'false')):'&& 短路，右侧条件不再求值');
+   add({line:5,phase:1},hasNext&&canMove?'循环条件成立：继续寻找前驱':'循环条件不成立：停止移动',hasNext&&canMove?'p 后面还有节点，并且 j 尚未达到 i−1，进入循环体。':(!hasNext?'p 后面已经没有节点，结束循环，接下来检查删除位置。':'j 已不小于 i−1，结束循环，接下来检查删除位置。'),condition);
+   if(!hasNext||!canMove)break;
+   add({p:state.p+1,j:state.j+1,line:6},'p 向后移动一格，j 加 1','执行 p=p->next；++j。此时 p 指向'+ref(state.p+1)+'。','j = '+(state.j+1)+'；目标 i − 1 = '+(i-1));
+ }
+ const noNext=state.p>=data.length,tooFar=state.j>i-1;
+ if(noNext||tooFar){
+   add({line:9,phase:2,status:'ERROR'},'删除失败：返回 ERROR',i<1?'删除位置必须从 1 开始，当前 i='+i+' 不合法。链表保持不变。':(data.length===0?'空链表没有数据节点可删。链表保持不变。':'删除位置 '+i+' 超出链表长度 '+data.length+'，p->next 为 NULL。链表保持不变。'),noNext?'!(p->next) 为 true；|| 短路，直接 return ERROR':'j > i−1：'+state.j+' > '+(i-1)+' 为 true');
+   return frames;
+ }
+ add({line:8,phase:2},'位置有效：可以删除','p->next 存在，且 j=i−1。p 已经指向待删节点的前驱。','!(p->next) 为 false；j > i−1 为 false');
+ add({q:state.p+1,line:10,phase:3},'用 q 保存待删除节点','执行 q=p->next。q 指向第 '+i+' 个数据节点，数据为 '+data[i-1]+'；此时链表连接尚未改变。','p → '+ref(state.p)+'；q → '+ref(state.p+1));
+ add({rewired:true,line:11,phase:4},'修改连接：让 p 的 next 跳过 q',state.q===data.length?'执行 p->next=q->next。q 是末尾节点，因此 p->next 改为 NULL。q 尚未释放。':'执行 p->next=q->next。p 直接连接 q 的后继，q 从链表中摘下，但内存尚未释放。','q->next '+(state.q===data.length?'= NULL':'仍指向节点 '+data[state.q])+'；绿色箭头为新连接');
+ add({freed:true,line:12,phase:5},'释放 q 指向的节点','执行 delete q，释放待删节点的内存。原代码没有令 q=nullptr，因此 q 仍是悬空指针，不能再解引用。','注意：delete q 释放节点，不会自动把 q 置为空。');
+ add({line:13,phase:5,status:'OK'},'删除完成：返回 OK','第 '+i+' 个数据节点（值为 '+data[i-1]+'）已删除。头结点与其他数据节点保留。','结果：'+(data.filter((_,k)=>k!==i-1).join(' → ')||'空链表')+' → NULL');
+ return frames;
+}
+
+let data=[10,20,30,40,50],position=3,frames=[],cursor=0,timer=null,playing=false;
+let nodeElements=[],edgeElements=[],pPointer,qPointer,lPointer,iMarker,jMarker,freedLabel,nullLabel,stageWidth;
+const W=90,H=54,GAP=43,START=36,Y=142,DOWN=125;
+const x=k=>START+k*(W+GAP);
+function el(tag,attrs={},parent=$('stage')){const e=document.createElementNS(SVG_NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.appendChild(e);return e;}
+function label(value,attrs,parent){const e=el('text',attrs,parent);e.textContent=value;return e;}
+function pointer(name,color){const g=el('g',{class:'pointer',opacity:0});label(name,{x:0,y:0,fill:color},g);el('path',{d:'M 0 9 V 35',stroke:color,'marker-end':'url(#arrow-'+name+')'},g);return g;}
+function createDiagram(){
+ const svg=$('stage');svg.replaceChildren();
+ const t=el('title',{id:'diagramTitle'});t.textContent='单链表删除动画';
+ el('desc',{id:'diagramDesc'});
+ stageWidth=Math.max(700,x(data.length)+W+100);svg.setAttribute('viewBox','0 0 '+stageWidth+' 370');svg.style.minWidth='620px';
+ const defs=el('defs');
+ for(const [name,color] of [['normal','#627888'],['p','#2766cc'],['q','#d97127'],['L','#263c4a'],['green','#16856d'],['j','#6f4fc6'],['i','#162d41']]){
+   const marker=el('marker',{id:'arrow-'+name,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M 1 1 L 9 5 L 1 9 Z',fill:color},marker);
+ }
+ edgeElements=[];
+ for(let k=0;k<=data.length;k++)edgeElements.push(el('path',{class:'edge','marker-end':'url(#arrow-normal)'}));
+ nodeElements=[];
+ for(let k=0;k<=data.length;k++){
+   const g=el('g',{'data-position':k,class:'node'+(k===0?' head':''),transform:'translate('+x(k)+' '+Y+')'});
+   el('rect',{class:'node-body',width:W,height:H,rx:5},g);
+   el('path',{d:'M 57 0 V '+H,stroke:'#263c4a','stroke-width':1.4},g);
+   label(k===0?'头结点':data[k-1],{x:29,y:34,class:k===0?'head-label':''},g);
+   label('next',{x:73,y:15,class:'cell-label'},g);
+   el('circle',{cx:73,cy:30,r:2.5,fill:'#263c4a'},g);
+   label(k===0?'不计入位置':'第 '+k+' 个',{x:45,y:76,class:'index'},g);
+   nodeElements.push(g);
+ }
+ nullLabel=label('NULL',{x:x(data.length)+W+46,y:Y+35,fill:'#7b8e9b','font-size':14,'font-family':'Consolas,monospace','text-anchor':'middle'});
+ lPointer=pointer('L','#263c4a');pPointer=pointer('p','#2766cc');qPointer=pointer('q','#d97127');
+ iMarker=el('g',{id:'iMarker',class:'position-marker',opacity:0,'aria-label':'目标删除位置'});
+ el('rect',{x:-31,y:-22,width:62,height:30,rx:15,fill:'#fff0b3',stroke:'#d4a52d'},iMarker);
+ label('i = '+position,{x:0,y:-2,'text-anchor':'middle'},iMarker);
+ el('path',{d:'M 0 12 V 72',stroke:'#162d41','stroke-width':2,fill:'none','marker-end':'url(#arrow-i)'},iMarker);
+ jMarker=el('g',{id:'jMarker',class:'counter-marker',opacity:0,'aria-label':'当前位置计数'});
+ el('path',{d:'M 0 0 V -29',stroke:'#6f4fc6','stroke-width':2,fill:'none','marker-end':'url(#arrow-j)'},jMarker);
+ el('rect',{x:-36,y:0,width:72,height:30,rx:15,fill:'#f1edff',stroke:'#9580d6'},jMarker);
+ label('j = 0',{x:0,y:21,class:'counter-value','text-anchor':'middle'},jMarker);
+
+ freedLabel=el('g',{opacity:0});
+ el('rect',{x:0,y:0,width:120,height:45,rx:9,fill:'#fff7f1',stroke:'#e5b18a','stroke-dasharray':'4 4'},freedLabel);
+ label('内存已释放',{x:60,y:19,'text-anchor':'middle',class:'q-freed'},freedLabel);
+ label('q 为悬空指针',{x:60,y:35,'text-anchor':'middle',class:'q-freed'},freedLabel);
+ if(!data.length)label('只有头结点，没有数据节点',{x:stageWidth/2,y:289,'text-anchor':'middle',class:'empty-hint'});
+}
+function edgePath(k,f){
+ const sx=x(k)+73,sy=Y+30;
+ if(k===f.q&&f.rewired){
+   const tx=k===data.length?x(k)+W+21:x(k+1)-5,ty=Y+27;
+   return 'M '+sx+' '+(sy+DOWN)+' C '+(sx+48)+' '+(sy+DOWN)+' '+(tx-22)+' '+(ty+62)+' '+tx+' '+ty;
+ }
+ const dest=f.rewired&&k===f.p?k+2:k+1;
+ const tx=dest>data.length?x(data.length)+W+21:x(dest)-5;
+ if(f.rewired&&k===f.p)return 'M '+sx+' '+sy+' C '+(sx+45)+' '+sy+' '+(tx-30)+' '+sy+' '+tx+' '+sy;
+ return 'M '+sx+' '+sy+' L '+tx+' '+sy;
+}
+function render(){
+ const f=frames[cursor];
+ nodeElements.forEach((node,k)=>{
+   const detached=k===f.q&&f.rewired;
+   node.setAttribute('transform','translate('+x(k)+' '+(Y+(detached?DOWN:0))+')');
+   node.setAttribute('class','node'+(k===0?' head':'')+(k===f.p?' p-node':'')+(k===f.q&&!f.freed?' target':'')+(k===f.q&&f.freed?' freed':''));
+ });
+ edgeElements.forEach((edge,k)=>{
+   edge.setAttribute('d',edgePath(k,f));
+   edge.setAttribute('opacity',k===f.q&&f.freed?0:1);
+   edge.setAttribute('class','edge'+(f.rewired&&k===f.p?' rewired':'')+(f.rewired&&k===f.q?' detached':''));
+   edge.setAttribute('marker-end','url(#arrow-'+(f.rewired&&k===f.p?'green':f.rewired&&k===f.q?'q':'normal')+')');
+ });
+ lPointer.setAttribute('opacity',1);lPointer.setAttribute('transform','translate('+(x(0)+20)+' '+(Y-44)+')');
+ pPointer.setAttribute('opacity',f.p===null?0:1);pPointer.setAttribute('transform','translate('+(x(f.p||0)+61)+' '+(Y-44)+')');
+ qPointer.setAttribute('opacity',f.q===null||f.freed?0:1);qPointer.setAttribute('transform','translate('+(x(f.q||0)+30)+' '+(Y-44+(f.rewired?DOWN:0))+')');
+ freedLabel.setAttribute('transform','translate('+(x(f.q||0)-15)+' '+(Y+DOWN+10)+')');freedLabel.setAttribute('opacity',f.freed?1:0);
+ const validPosition=position>=1&&position<=data.length;
+ iMarker.setAttribute('opacity',validPosition?1:0);
+ iMarker.setAttribute('transform','translate('+(x(validPosition?position:0)+45)+' '+(Y-82)+')');
+ if(validPosition)iMarker.dataset.position=position;else delete iMarker.dataset.position;
+ jMarker.setAttribute('opacity',f.j===null?0:1);
+ jMarker.setAttribute('transform','translate('+(x(f.j??0)+45)+' '+(Y+H+63)+')');
+ jMarker.querySelector('.counter-value').textContent='j = '+(f.j??0);
+ if(f.j===null)delete jMarker.dataset.position;else jMarker.dataset.position=f.j;
+ jMarker.setAttribute('aria-label',f.j===null?'j 尚未初始化':'j = '+f.j+'，位于'+(f.j===0?'头结点':'第 '+f.j+' 个位置'));
+ const ref=k=>k===null?'未赋值':k===0?'头结点':'节点 '+data[k-1];
+ $('explainTitle').textContent=f.title;$('explainText').textContent=f.text;$('condition').textContent=f.condition;
+ $('condition').className='condition'+(f.status==='OK'?' resultline':'');
+ $('explain').className='panel explain'+(f.status==='ERROR'?' error':f.status==='OK'?' success':'');
+ $('stepTag').textContent=cursor===0?'READY':'STEP '+String(cursor).padStart(2,'0');
+ document.querySelectorAll('.code-row').forEach(row=>{const active=Number(row.dataset.line)===f.line;row.classList.toggle('active',active);if(active){
+   row.setAttribute('aria-current','step');
+ }else row.removeAttribute('aria-current');});
+ revealAnimationCodeRow(document.querySelector('.code-row.active'));
+ document.querySelectorAll('.phase').forEach(e=>{const n=+e.dataset.phase;e.classList.toggle('active',n===f.phase);e.classList.toggle('done',n<f.phase);});
+ $('timeline').max=frames.length-1;$('timeline').value=cursor;$('timeline').setAttribute('aria-valuetext','第 '+cursor+' 步：'+f.title);
+ $('stepCount').textContent=cursor+' / '+(frames.length-1);$('prev').disabled=cursor===0;$('next').disabled=cursor===frames.length-1;
+ $('play').textContent=playing?'Ⅱ 暂停':cursor===frames.length-1?'↺ 重新播放':'▶ 自动播放';$('play').setAttribute('aria-pressed',String(playing));
+ $('diagramDesc').textContent=f.title+'。'+f.text+' p：'+ref(f.p)+'；q：'+(f.freed?'悬空指针':ref(f.q))+'。j：'+(f.j===null?'未初始化':f.j+'，位于'+(f.j===0?'头结点':'第 '+f.j+' 个位置'))+'。';
+ // Keep the active node visible on narrow screens without changing the page scroll.
+ const activeNode=nodeElements[f.q===null?(f.p||0):f.q];
+ if(activeNode){const bounds=activeNode.getBoundingClientRect(),container=$('stageScroll'),view=container.getBoundingClientRect();if(bounds.right>view.right-35)container.scrollLeft+=bounds.right-view.right+60;else if(bounds.left<view.left+20)container.scrollLeft-=view.left-bounds.left+40;}
+}
+function pause(){clearTimeout(timer);timer=null;playing=false;}
+function go(next){pause();cursor=Math.max(0,Math.min(frames.length-1,next));render();}
+function schedule(){clearTimeout(timer);timer=setTimeout(()=>{if(!playing)return;if(cursor<frames.length-1)cursor++;if(cursor===frames.length-1)pause();render();if(playing)schedule();},Number($('speed').value));}
+function togglePlay(){if(playing){pause();render();return;}if(cursor===frames.length-1)cursor=0;playing=true;render();schedule();}
+function applyData(nextData,nextPosition){window.Chapter2Header.apply('2.10');pause();data=[...nextData];position=nextPosition;frames=buildFrames(data,position);cursor=0;createDiagram();render();$('validation').className='validation';}
+function parseInputs(){
+ const raw=$('values').value.trim();const tokens=raw?raw.split(/[\s,，;；]+/).filter(Boolean):[];
+ if(tokens.length>6)throw new Error('最多输入六个数字，请减少数据后再应用。');
+ if(tokens.some(v=>!/^[-+]?\d+$/.test(v)||!Number.isSafeInteger(Number(v))||Math.abs(Number(v))>999))throw new Error('节点数据请输入 −999 到 999 之间的整数，用逗号或空格分隔。');
+ const rawPosition=$('position').value.trim();const i=Number(rawPosition);
+ if(!rawPosition||!Number.isInteger(i)||Math.abs(i)>999)throw new Error('删除位置 i 请输入 −999 到 999 之间的整数；可输入 0 或超出长度的值演示 ERROR。');
+ return {data:tokens.map(Number),position:i};
+}
+$('settings').addEventListener('submit',event=>{event.preventDefault();try{const v=parseInputs();applyData(v.data,v.position);}catch(error){pause();render();$('validation').textContent=error.message;$('validation').className='validation visible';}});
+document.querySelectorAll('[data-example]').forEach(button=>button.addEventListener('click',()=>{
+ let nextData=[10,20,30,40,50],nextPosition=1;
+ if(button.dataset.example==='last')nextPosition=5;
+ if(button.dataset.example==='invalid')nextPosition=7;
+ if(button.dataset.example==='empty')nextData=[];
+ $('values').value=nextData.join(', ');$('position').value=nextPosition;applyData(nextData,nextPosition);
+}));
+$('prev').addEventListener('click',()=>go(cursor-1));$('next').addEventListener('click',()=>go(cursor+1));$('reset').addEventListener('click',()=>go(0));$('play').addEventListener('click',togglePlay);
+$('timeline').addEventListener('input',()=>go(+$('timeline').value));$('speed').addEventListener('change',()=>{if(playing)schedule();});
+document.addEventListener('keydown',event=>{if(event.target.closest('input,select,textarea,button')||event.ctrlKey||event.altKey||event.metaKey)return;if(event.code==='Space'){event.preventDefault();togglePlay();}else if(event.code==='ArrowRight'){event.preventDefault();go(cursor+1);}else if(event.code==='ArrowLeft'){event.preventDefault();go(cursor-1);}else if(event.code==='KeyR')go(0);});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){pause();render();}});
+applyData(data,position);
+// Host bridge: only the embedding page can update practice state.
+window.addEventListener('message',event=>{
+ if(event.source!==window.parent||event.data?.type!=='dsnest:practice-state')return;
+ const state=event.data;
+ for(const [name,value] of Object.entries(state.codeStyle??{})){
+   if(/^--(?:code-(?:bg|header|ink|rule|muted|size)|mono|exercise-(?:row-height|row-gap|row-padding|code-line-height|heading-height))$/.test(name)&&typeof value==='string')document.documentElement.style.setProperty(name,value);
+ }
+ $('startPractice').textContent=(state.started?'继续练习':'开始练习')+' →';
+ $('startPractice').disabled=Boolean(state.disabled);
+ const completed=Math.max(0,Math.min(4,Number(state.completed)||0));
+ $('practiceProgress').textContent='已完成 '+completed+'/4'+(completed===4?'，全部完成':'');
+ $('practiceProgress').classList.toggle('complete',completed===4);
+});
+$('startPractice').addEventListener('click',()=>window.parent.postMessage({type:'dsnest:start-practice'},'*'));
+let previousHeight=0;
+const reportHeight=()=>{
+ const height=Math.ceil($('app').getBoundingClientRect().height);
+ if(height!==previousHeight){previousHeight=height;window.parent.postMessage({type:'dsnest:animation-height',height},'*');}
+};
+new ResizeObserver(reportHeight).observe($('app'));
+reportHeight();
+</script>
+</body>
+</html>

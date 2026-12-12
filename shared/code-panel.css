@@ -1,0 +1,47 @@
+:root {
+  --code-bg: #111827;
+  --code-header: #121a2a;
+  --code-ink: #d7e0f0;
+  --code-rule: #263046;
+  --code-muted: #6e7e99;
+  --mono: "IBM Plex Mono", "Cascadia Code", Consolas, "Microsoft YaHei", monospace;
+  --code-size: 16px;
+  --exercise-row-height: 36px;
+  --exercise-row-gap: 2px;
+  --exercise-row-padding: 4px 6px;
+  --exercise-code-line-height: 1.5;
+  --exercise-heading-height: 48px;
+}
+
+.code-panel {
+  display: grid;
+  grid-template-rows: var(--exercise-heading-height) minmax(0, 1fr);
+  min-width: 0;
+  --code-panel-height: calc(
+    2px + var(--exercise-heading-height) + 24px
+    + var(--exercise-code-lines, 11) * var(--exercise-row-height)
+    + (var(--exercise-code-lines, 11) - 1) * var(--exercise-row-gap)
+  );
+  height: var(--code-panel-height);
+  border: 1px solid var(--code-rule);
+  border-radius: 12px;
+  color: var(--code-ink);
+  background: var(--code-bg);
+}
+.code-panel-heading { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: 1px solid var(--code-rule); border-radius: 11px 11px 0 0; color: var(--code-muted); background: var(--code-header); }
+.code-window-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 11px var(--mono); }
+.code-window-name span { opacity: .6; }
+.code-window-label { flex: none; margin-left: auto; font-size: 10px; }
+.code-panel-body { min-height: 0; overflow: auto; padding: 12px 6px; border-radius: 0 0 11px 11px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #41506b var(--code-bg); }
+.window-dots { display: inline-flex; align-items: center; gap: 5px; flex: none; }
+.window-dots i { display: block; width: 7px; height: 7px; border-radius: 50%; background: #e36b86; }
+.window-dots i:nth-child(2) { background: #eeb64b; }
+.window-dots i:nth-child(3) { background: #46bca1; }
+.syntax-code { white-space: inherit; font-variant-ligatures: none; }
+.code-panel .syntax-comment { color: #7e8caa; }
+.code-panel .syntax-type { color: #7dd3ee; }
+.code-panel .syntax-keyword { color: #c4b5fd; }
+.code-panel .syntax-function { color: #f5d787; }
+.code-panel .syntax-number { color: #e6b2d2; }
+.code-panel .syntax-constant { color: #79d8b5; }
+.code-panel .syntax-string { color: #a9d89b; }

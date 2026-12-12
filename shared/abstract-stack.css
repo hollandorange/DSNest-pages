@@ -1,0 +1,10 @@
+.expression-token{fill:#f2f5f9;stroke:#d8e1e9}
+.expression-token.current{fill:#fff0bc;stroke:#c79924;stroke-width:2}
+.expression-token.read{fill:#e8f3ed;stroke:#adc9bd}
+.stack-cell rect{stroke:#263c4a;stroke-width:1.5;fill:#ffd04c}
+.stack-cell.operator rect{fill:#eae6ff;stroke:#7466c7}
+.stack-cell.top rect{stroke-width:2.5}
+.stack-cell text{font:650 18px Consolas,monospace;fill:#162d41;text-anchor:middle}
+.stack-cell.top{animation:stack-arrive 300ms ease-out}
+@keyframes stack-arrive{from{opacity:.25;translate:0 -10px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:reduce){.stack-cell.top{animation:none}}
